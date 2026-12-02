@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.module7.controller.SaleController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+    <GridPane hgap="12" vgap="8">
+        <Label text="Jumlah" GridPane.rowIndex="0"/><TextField fx:id="quantityField" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Buku" GridPane.rowIndex="1"/><ComboBox fx:id="bookCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Pelanggan" GridPane.rowIndex="2"/><ComboBox fx:id="customerCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Tanggal" GridPane.rowIndex="3"/><DatePicker fx:id="datePicker" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <HBox spacing="8"><Button text="Add" onAction="#handleAddSale"/><Button text="Edit" onAction="#handleEditSale"/><Button text="Delete" onAction="#handleDeleteSale"/></HBox>
+    <TableView fx:id="saleTable" VBox.vgrow="ALWAYS">
+        <columns><TableColumn fx:id="quantityColumn" text="Jumlah" prefWidth="70"/><TableColumn fx:id="totalColumn" text="Total harga" prefWidth="110"/><TableColumn fx:id="dateColumn" text="Tanggal" prefWidth="120"/><TableColumn fx:id="bookColumn" text="Buku" prefWidth="160"/><TableColumn fx:id="customerColumn" text="Email Pelanggan" prefWidth="190"/></columns>
+    </TableView>
+</VBox>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
-
-<TabPane tabClosingPolicy="UNAVAILABLE"xmlns="http://javafx.com/javafx/21"
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.module7.controller.MainController" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <Tab text="Data Pelanggan"><fx:include fx:id="customerTab" source="customer-tab.fxml"/></Tab>
+        <Tab text="Data Buku"><fx:include fx:id="bookTab" source="book-tab.fxml"/></Tab>
+        <Tab fx:id="saleTabContainer" text="Data Penjualan"><fx:include fx:id="saleTab" source="sale-tab.fxml"/></Tab>
+    </tabs>
+</TabPane>

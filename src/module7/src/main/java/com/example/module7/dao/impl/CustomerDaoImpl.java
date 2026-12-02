@@ -20,7 +20,7 @@ public class CustomerDaoImpl implements CustomerDao {
             pstmt.setString(3, customer.getPhone());
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Gagal menambahkan pelanggan", e);
         }
     }
 
@@ -42,7 +42,7 @@ public class CustomerDaoImpl implements CustomerDao {
                 ));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Gagal memuat pelanggan", e);
         }
         return list;
     }
@@ -58,7 +58,7 @@ public class CustomerDaoImpl implements CustomerDao {
             pstmt.setInt(4, customer.getCustomerId());
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Gagal mengubah pelanggan", e);
         }
     }
 
@@ -70,7 +70,7 @@ public class CustomerDaoImpl implements CustomerDao {
             pstmt.setInt(1, customerId);
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Gagal menghapus pelanggan", e);
         }
     }
 }
