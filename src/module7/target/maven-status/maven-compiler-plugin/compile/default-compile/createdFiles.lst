@@ -1,4 +1,3 @@
-com\example\module7\controller\SaleController$4.class
 com\example\module7\controller\CustomerController.class
 com\example\module7\service\SaleService.class
 com\example\module7\dao\BookDao.class
@@ -8,6 +7,5 @@ com\example\module7\model\Sale.class
 com\example\module7\dao\impl\BookDaoImpl.class
 com\example\module7\dao\impl\SaleDaoImpl.class
 com\example\module7\model\Book.class
-com\example\module7\controller\SaleController$3.class
 com\example\module7\controller\SaleController$1.class
 com\example\module7\service\BookService.class

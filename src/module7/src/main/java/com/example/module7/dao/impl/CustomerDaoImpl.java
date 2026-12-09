@@ -9,21 +9,6 @@ import javafx.collections.ObservableList;
 import java.sql.*;
 
 public class CustomerDaoImpl implements CustomerDao {
-
-    @Override
-    public void addCustomer(Customer customer) {
-        String query = "INSERT INTO customers(name, email, phone) VALUES (?, ?, ?)";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
-            pstmt.setString(1, customer.getName());
-            pstmt.setString(2, customer.getEmail());
-            pstmt.setString(3, customer.getPhone());
-            pstmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new IllegalStateException("Gagal menambahkan pelanggan", e);
-        }
-    }
-
     @Override
     public ObservableList<Customer> findAllCustomers() {
         ObservableList<Customer> list = FXCollections.observableArrayList();
@@ -42,14 +27,29 @@ public class CustomerDaoImpl implements CustomerDao {
                 ));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Gagal memuat pelanggan", e);
+            e.printStackTrace();
         }
         return list;
     }
 
     @Override
+    public void addCustomer(Customer customer) {
+        String query = "INSERT INTO customers (name, email, phone) VALUES (?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            pstmt.setString(1, customer.getName());
+            pstmt.setString(2, customer.getEmail());
+            pstmt.setString(3, customer.getPhone());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @Override
     public void updateCustomer(Customer customer) {
-        String query = "UPDATE customers SET name=?, email=?, phone=? WHERE customer_id=?";
+        String query = "UPDATE customers SET name = ?, email = ?, phone = ? WHERE customer_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
             pstmt.setString(1, customer.getName());
@@ -58,19 +58,19 @@ public class CustomerDaoImpl implements CustomerDao {
             pstmt.setInt(4, customer.getCustomerId());
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("Gagal mengubah pelanggan", e);
+            e.printStackTrace();
         }
     }
 
     @Override
     public void deleteCustomer(int customerId) {
-        String query = "DELETE FROM customers WHERE customer_id=?";
+        String query = "DELETE FROM customers WHERE customer_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
             pstmt.setInt(1, customerId);
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("Gagal menghapus pelanggan", e);
+            e.printStackTrace();
         }
     }
 }

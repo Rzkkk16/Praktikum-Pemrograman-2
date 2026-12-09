@@ -23,18 +23,14 @@ public class CustomerService {
     }
 
     public void deleteCustomer(int customerId) {
-        if (customerId <= 0) throw new IllegalArgumentException("Customer ID is invalid.");
         customerDao.deleteCustomer(customerId);
     }
 
     private void validateCustomer(Customer customer) {
-        if (customer == null || customer.getName() == null || customer.getName().isBlank() ||
-                customer.getEmail() == null || customer.getEmail().isBlank() ||
-                customer.getPhone() == null || customer.getPhone().isBlank()) {
+        if (customer.getName() == null || customer.getName().isEmpty() ||
+                customer.getEmail() == null || customer.getEmail().isEmpty() ||
+                customer.getPhone() == null || customer.getPhone().isEmpty()) {
             throw new IllegalArgumentException("All customer fields must be filled.");
-        }
-        if (!customer.getEmail().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new IllegalArgumentException("Enter a valid email address.");
         }
     }
 }
